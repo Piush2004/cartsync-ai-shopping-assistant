@@ -27,7 +27,10 @@ from core.config import settings
 target_metadata = Base.metadata
 
 # Set the URL dynamically from our config
-config.set_main_option('sqlalchemy.url', settings.SQLALCHEMY_DATABASE_URL)
+# database.py's URL, so "postgres://" is normalised the same way as for the app.
+# "%" is doubled because alembic's config file reader treats it as special.
+from database import SQLALCHEMY_DATABASE_URL
+config.set_main_option('sqlalchemy.url', SQLALCHEMY_DATABASE_URL.replace('%', '%%'))
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
